@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Signal design system | Migs Hidalgo portfolio</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <style>
+    .sg { padding-block: var(--space-8); display: grid; gap: var(--space-8); }
+    .sg-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--space-4); }
+    .sg-block { display: grid; gap: var(--space-5); }
+    .sg-block h2 { font-size: var(--step-2); }
+    .sg-note { color: var(--text-muted); max-width: 60ch; }
+    .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-3); }
+    .swatch { overflow: hidden; }
+    .swatch__chip { height: 72px; border-bottom: 1px solid var(--line); }
+    .swatch__meta { padding: var(--space-3); font-family: var(--font-mono); font-size: var(--step--2); display: grid; gap: 2px; }
+    .swatch__meta span:last-child { color: var(--text-muted); }
+    .type-row { display: grid; grid-template-columns: 7rem 1fr; gap: var(--space-4); align-items: baseline; padding-block: var(--space-3); border-bottom: 1px solid var(--line); }
+    .type-row code { font-family: var(--font-mono); font-size: var(--step--2); color: var(--text-faint); }
+    .row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+    .demo-card { padding: var(--space-5); max-width: 26rem; display: grid; gap: var(--space-3); }
+    .demo-card h3 { font-size: var(--step-1); }
+    .demo-card p { color: var(--text-muted); font-size: var(--step--1); }
+  </style>
+</head>
+<body>
+  <main class="container sg">
+    <header class="sg-head">
+      <div class="sg-block">
+        <p class="section-label"><span class="section-label__slash">//</span> Design system</p>
+        <h1 style="font-size:var(--step-4)">Signal</h1>
+        <p class="sg-note">A dark slate base, one strong accent (signal amber) and one cool secondary (cyan). Shapes and motion borrow from radar screens and topographic maps. Monospace marks metadata; Space Grotesk carries the voice.</p>
+      </div>
+      <div class="row">
+        <button class="btn" type="button" id="sg-theme">Toggle light / dark</button>
+        <a class="btn" href="index.html">Back to site</a>
+      </div>
+    </header>
+
+    <section class="sg-block" aria-labelledby="c">
+      <h2 id="c">Color</h2>
+      <p class="sg-note">Text and accent pairs meet WCAG AA (4.5:1) on <code class="mono">--bg</code> in both themes. Use <code class="mono">--accent</code> for fills and <code class="mono">--accent-text</code> for amber text.</p>
+      <div class="swatches" id="swatches"></div>
+    </section>
+
+    <section class="sg-block" aria-labelledby="t">
+      <h2 id="t">Type</h2>
+      <div>
+        <div class="type-row"><code>step-5 / 700</code><span style="font-size:var(--step-5);font-weight:700;letter-spacing:-.035em;line-height:1">Hidalgo</span></div>
+        <div class="type-row"><code>step-4 / 600</code><span style="font-size:var(--step-4);font-weight:600;letter-spacing:-.02em">Featured projects</span></div>
+        <div class="type-row"><code>step-2 / 600</code><span style="font-size:var(--step-2);font-weight:600">RescuePH case study</span></div>
+        <div class="type-row"><code>step-1 / 400</code><span style="font-size:var(--step-1);color:var(--text-muted)">Lede text that introduces a section.</span></div>
+        <div class="type-row"><code>step-0 / 400</code><span>Body copy. Space Grotesk at 1rem to 1.13rem with a 1.6 line height.</span></div>
+        <div class="type-row"><code>mono / step--1</code><span class="mono" style="font-size:var(--step--1)">JetBrains Mono: labels, metadata, code</span></div>
+      </div>
+    </section>
+
+    <section class="sg-block" aria-labelledby="l">
+      <h2 id="l">Labels and status</h2>
+      <div class="row">
+        <p class="section-label"><span class="section-label__slash">//</span> 02 — Projects</p>
+      </div>
+      <div class="row">
+        <p class="status-pill"><span class="pulse" aria-hidden="true"></span>Available for OJT / internships</p>
+        <span class="pulse pulse--accent" aria-hidden="true"></span>
+      </div>
+      <div class="row">
+        <span class="badge badge--live">Live</span>
+        <span class="badge badge--dev">In development</span>
+        <span class="badge badge--private">Private repo — demo on request</span>
+        <span class="badge">Neutral</span>
+      </div>
+      <div class="row"><span class="todo">Visible placeholder for missing content</span></div>
+    </section>
+
+    <section class="sg-block" aria-labelledby="b">
+      <h2 id="b">Buttons and chips</h2>
+      <div class="row">
+        <a class="btn btn--primary" href="#b">Primary action
+          <svg class="btn__icon btn__icon--arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn" href="#b">Secondary</a>
+        <button class="icon-btn" type="button" aria-label="Icon button example">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+        </button>
+      </div>
+      <ul class="chip-list" aria-label="Example chips">
+        <li class="chip">Kotlin</li><li class="chip">Jetpack Compose</li><li class="chip">Firebase</li><li class="chip">Arduino UNO R4 WiFi</li><li class="chip">OSMDroid</li>
+      </ul>
+      <p class="sg-note">Tab through this page to see the focus ring: 2px amber outline, 3px offset, on every interactive element.</p>
+    </section>
+
+    <section class="sg-block" aria-labelledby="k">
+      <h2 id="k">Card</h2>
+      <article class="card demo-card">
+        <div class="row" style="justify-content:space-between"><h3>Project title</h3><span class="badge badge--live">Live</span></div>
+        <p>One-line pitch for the project goes here.</p>
+        <ul class="chip-list" aria-label="Stack"><li class="chip">Kotlin</li><li class="chip">MVVM</li></ul>
+      </article>
+    </section>
+
+    <section class="sg-block" aria-labelledby="m">
+      <h2 id="m">Motion</h2>
+      <ul class="sg-note" style="margin:0;padding-left:1.2em;display:grid;gap:.4em">
+        <li><span class="mono">--ease-out</span> cubic-bezier(.16,1,.3,1) for entrances; durations 150 / 300 / 600 / 1000ms.</li>
+        <li>Radar sweep: 6s loop; blips peak exactly as the sweep crosses them.</li>
+        <li>Contours: canvas at about 12 fps; pauses off-screen and in background tabs.</li>
+        <li><span class="mono">prefers-reduced-motion</span>: no scramble, typing, sweep, contour animation, cursor ring or smooth scroll. Everything still renders in its final state.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script type="module">
+    const tokens = [
+      ["--bg", "Base"], ["--surface", "Surface"], ["--surface-2", "Surface 2"], ["--line-strong", "Line"],
+      ["--text", "Text"], ["--text-muted", "Text muted"], ["--accent", "Signal amber"], ["--accent-text", "Amber text"],
+      ["--signal", "Cyan"], ["--live", "Live"], ["--alert", "Alert"],
+    ];
+    const root = document.documentElement;
+    const wrap = document.getElementById("swatches");
+    const render = () => {
+      const cs = getComputedStyle(root);
+      wrap.innerHTML = tokens.map(([v, name]) =>
+        `<div class="card swatch"><div class="swatch__chip" style="background:var(${v})"></div>
+         <div class="swatch__meta"><span>${name}</span><span>${v} ${cs.getPropertyValue(v).trim()}</span></div></div>`).join("");
+    };
+    render();
+    document.getElementById("sg-theme").addEventListener("click", () => {
+      root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
+      try { localStorage.setItem("theme", root.dataset.theme); } catch {}
+      render();
+    });
+  </script>
+</body>
+</html>

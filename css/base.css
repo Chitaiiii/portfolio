@@ -1,0 +1,436 @@
+/* =========================================================
+   Base, layout and shared components
+   ========================================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--nav-h) + 1rem);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color var(--dur-2) ease, color var(--dur-2) ease;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+
+p {
+  margin: 0;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* Focus: always visible for keyboard users */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: var(--radius-s);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-4);
+  top: -100px;
+  z-index: 100;
+  padding: var(--space-2) var(--space-4);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  font-weight: 500;
+  border-radius: var(--radius-s);
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: var(--space-3);
+}
+
+.container {
+  width: min(100% - 2 * var(--gutter), var(--container));
+  margin-inline: auto;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+/* ---------- Section label: // 02 — PROJECTS ---------- */
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.section-label::after {
+  content: "";
+  width: 3rem;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+}
+
+.section-label__slash {
+  color: var(--text-faint);
+}
+
+/* ---------- Sections ---------- */
+.section {
+  position: relative;
+  padding-block: var(--space-9);
+  border-top: 1px solid var(--line);
+}
+
+.section__head {
+  display: grid;
+  gap: var(--space-4);
+  margin-bottom: var(--space-7);
+  max-width: 46rem;
+}
+
+.section__title {
+  font-size: var(--step-4);
+}
+
+.section__lede {
+  color: var(--text-muted);
+  font-size: var(--step-1);
+  line-height: 1.5;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  --btn-bg: transparent;
+  --btn-fg: var(--text);
+  --btn-border: var(--line-strong);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  min-height: 48px;
+  padding: 0.75em 1.35em;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  border: 1px solid var(--btn-border);
+  border-radius: var(--radius-s);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--dur-1) ease, border-color var(--dur-1) ease, color var(--dur-1) ease,
+    transform var(--dur-1) ease, box-shadow var(--dur-2) ease;
+}
+
+.btn:hover {
+  border-color: var(--text-muted);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn--primary {
+  --btn-bg: var(--accent);
+  --btn-fg: var(--accent-ink);
+  --btn-border: var(--accent);
+}
+
+.btn--primary:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft), 0 8px 30px -8px var(--accent-glow);
+}
+
+.btn__icon {
+  width: 1.1em;
+  height: 1.1em;
+  flex: none;
+  transition: transform var(--dur-2) var(--ease-out);
+}
+
+.btn:hover .btn__icon--arrow {
+  transform: translateX(3px);
+}
+
+/* ---------- Chips (tech stack, skills) ---------- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3em 0.7em;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-s);
+  background: var(--bg-raised);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  /* No hover transition: there are dozens of chips, and scrolling past them under a still
+     mouse would start a fade on each one, every frame. The hover change is instant. */
+}
+
+.chip:hover {
+  color: var(--text);
+  border-color: var(--signal);
+  background: var(--signal-soft);
+}
+
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- Status badges ---------- */
+.badge {
+  --badge-c: var(--text-muted);
+  --badge-bg: var(--surface-2);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.3em 0.75em 0.3em 0.6em;
+  border-radius: var(--radius-pill);
+  background: var(--badge-bg);
+  color: var(--badge-c);
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.badge--live {
+  --badge-c: var(--live);
+  --badge-bg: var(--live-soft);
+}
+
+.badge--dev {
+  --badge-c: var(--accent-text);
+  --badge-bg: var(--accent-soft);
+}
+
+.badge--school {
+  --badge-c: var(--text);
+  --badge-bg: var(--surface-2);
+}
+
+.badge--private {
+  --badge-c: var(--signal-text);
+  --badge-bg: var(--signal-soft);
+}
+
+/* ---------- Pulse (radar ping) ---------- */
+.pulse {
+  --pulse-c: var(--live);
+  position: relative;
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--pulse-c);
+}
+
+.pulse::before,
+.pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--pulse-c);
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pulse::before,
+  .pulse::after {
+    animation: ping 2.4s var(--ease-out) infinite;
+  }
+  .pulse::after {
+    animation-delay: 1.2s;
+  }
+}
+
+@keyframes ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
+.pulse--accent {
+  --pulse-c: var(--accent);
+}
+
+/* ---------- Status pill (pulse + text) ---------- */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75em;
+  padding: 0.45em 1em 0.45em 0.85em;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  /* Near-opaque instead of a backdrop blur: the pill sits over the animated contours,
+     so a blur would have to be recomputed on every frame. */
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--text);
+}
+
+/* ---------- Card ---------- */
+.card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-card);
+}
+
+/* ---------- TODO marker (deliberately visible) ---------- */
+.todo {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5em;
+  padding: 0.25em 0.6em;
+  border: 1px dashed var(--accent);
+  border-radius: var(--radius-s);
+  background: var(--accent-soft);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  line-height: 1.4;
+}
+
+.todo::before {
+  content: "TODO:";
+  color: var(--accent-text);
+  font-weight: 500;
+}
+
+/* ---------- Scroll reveal ---------- */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 450ms var(--ease-out), transform 450ms var(--ease-out);
+  transition-delay: calc(var(--reveal-i, 0) * 60ms);
+}
+
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Reached by a fast scroll: just show it, no fade to start mid-scroll. */
+.js [data-reveal].is-instant {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---------- Scroll performance (see initScrollPerf in js/motion.js) ---------- */
+/* Looping animations stop in sections that are off-screen. Listed by class (not `*`)
+   so toggling .is-offscreen only restyles these few elements. */
+.is-offscreen .pulse::before,
+.is-offscreen .pulse::after,
+.is-offscreen .radar__sweep,
+.is-offscreen .blip__dot,
+.is-offscreen .hero__caret,
+.is-offscreen .hero__cue-line::after,
+.is-offscreen .workflow__packet,
+.is-offscreen .flow-step__node::after {
+  animation-play-state: paused;
+}

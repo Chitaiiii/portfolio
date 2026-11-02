@@ -1,0 +1,3 @@
+# Local deploy script (has the FTP host and username)
+deploy.ps1
+
